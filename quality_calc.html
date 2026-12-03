@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>品质产率计算器 · Factorio</title>
+<style>
+:root{
+  --bg:#f4f5f7;
+  --panel:#ffffff;
+  --ink:#171c23;
+  --ink2:#5c6673;
+  --ink3:#8d96a3;
+  --line:#e3e7ed;
+  --line2:#eef1f5;
+  --accent:#e0700f;
+  --accent2:#f59133;
+  --accent-soft:#fdf2e6;
+  --q1:#8d98a6;
+  --q2:#2f9e56;
+  --q3:#2b7fd4;
+  --q4:#9155cf;
+  --q5:#d98600;
+  --ok:#2f9e56;
+  --warn:#c2410c;
+  --ico1:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAAACXBIWXMAAAsTAAALEwEAmpwYAAAKcmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4wLWMwMDAgMTM3LmRhNGE3ZTUsIDIwMjIvMTEvMjctMDk6MzU6MDMgICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCAyNC4xIChXaW5kb3dzKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjMtMTAtMzFUMTE6Mjg6MDkrMDE6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDIzLTEwLTMxVDE0OjM5OjIwKzAxOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIzLTEwLTMxVDE0OjM5OjIwKzAxOjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo4OTFhY2MyZi01MzkzLTFlNGUtYmI5Yi00YzY0NWVmYTNmZDUiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDpkYWM2OGNhZi1hNzY2LThlNGUtODI2OC00NWZkOGJhOGU3MzYiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDozZDVlNzQ4Mi0yNWUxLWFmNDYtYTE0Yy1mNmQyMTJjZTExNGUiIHRpZmY6T3JpZW50YXRpb249IjEiIHRpZmY6WFJlc29sdXRpb249IjcyMDAwMC8xMDAwMCIgdGlmZjpZUmVzb2x1dGlvbj0iNzIwMDAwLzEwMDAwIiB0aWZmOlJlc29sdXRpb25Vbml0PSIyIiBleGlmOkNvbG9yU3BhY2U9IjEiIGV4aWY6UGl4ZWxYRGltZW5zaW9uPSI2NCIgZXhpZjpQaXhlbFlEaW1lbnNpb249IjY0Ij4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDozZDVlNzQ4Mi0yNWUxLWFmNDYtYTE0Yy1mNmQyMTJjZTExNGUiIHN0RXZ0OndoZW49IjIwMjMtMTAtMzFUMTE6Mjg6MDkrMDE6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyNC4xIChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6NzYwN2QyMGEtODAxYi1iODRiLTk0MWUtYjYxNzY1OTcxZDVkIiBzdEV2dDp3aGVuPSIyMDIzLTEwLTMxVDE0OjM5OjIwKzAxOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjQuMSAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNvbnZlcnRlZCIgc3RFdnQ6cGFyYW1ldGVycz0iZnJvbSBhcHBsaWNhdGlvbi92bmQuYWRvYmUucGhvdG9zaG9wIHRvIGltYWdlL3BuZyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iZGVyaXZlZCIgc3RFdnQ6cGFyYW1ldGVycz0iY29udmVydGVkIGZyb20gYXBwbGljYXRpb24vdm5kLmFkb2JlLnBob3Rvc2hvcCB0byBpbWFnZS9wbmciLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjg5MWFjYzJmLTUzOTMtMWU0ZS1iYjliLTRjNjQ1ZWZhM2ZkNSIgc3RFdnQ6d2hlbj0iMjAyMy0xMC0zMVQxNDozOToyMCswMTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDI0LjEgKFdpbmRvd3MpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDwvcmRmOlNlcT4gPC94bXBNTTpIaXN0b3J5PiA8eG1wTU06SW5ncmVkaWVudHM+IDxyZGY6QmFnPiA8cmRmOmxpIHN0UmVmOmxpbmtGb3JtPSJSZWZlcmVuY2VTdHJlYW0iIHN0UmVmOmZpbGVQYXRoPSJmaWxlOi8vL1o6L0dGWC1iYWNrdXAvX0lDT05TL0dVSS1JQ09OUy9xdWFsaXR5LWljb25zL2lsbHVzdHJhdG9yLWV4cG9ydC9xdWFsaXR5LWljb25zXzAxLU5vcm1hbC5wbmciLz4gPC9yZGY6QmFnPiA8L3htcE1NOkluZ3JlZGllbnRzPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo3NjA3ZDIwYS04MDFiLWI4NGItOTQxZS1iNjE3NjU5NzFkNWQiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6M2Q1ZTc0ODItMjVlMS1hZjQ2LWExNGMtZjZkMjEyY2UxMTRlIiBzdFJlZjpvcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6M2Q1ZTc0ODItMjVlMS1hZjQ2LWExNGMtZjZkMjEyY2UxMTRlIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+ypt7nQAAAalJREFUeNrtmD2OgzAQRr9+G3e0SOkj6lSpUiMOEKVN54aeC0SipUvBAXwAFxyBI+QI3GA2Wu1qYvKDJYbdVTR61Yw0mkdsPCYg/C1QARVQARVQARVQARVQARVQARVQARVQgX8qgBw1OgzfYQ8Hi/RXBGBQYQA9pMN2YQFYbv5UIl1IAAYuqmZALinA7XtQNAdxgXH7DZXUkL/i6EQFJYSQXFQANYhZU0v+jiN9hAuRiglgC2KO5J/Q0orAdHICHWdK8i9wgYLESzl6/oL8BO3tQnQyAuefKCFHfpIjgUklBIa4n59JuN7OFkDGkYsUKLjezRfI+eXzkZy4vp8vUMVuQOb2sQUF9uRjeS8By6e/j6Th+mG2AB9DSbRAKXgUAYajJlJgw/X1XIFgEO+i2rdCQ5kFLMenCIG10A5gAYMhmAbxk6CSGscVZ1YvFcrwSmKkBAwunEueLISjIqy1kleyLMzvqBk1L8e3Qid9KT2AQhLa0P5KwduO6WEEBVhhArH2TBhkuETU1AQ5Jr4Ml/86fJQysOjv0gPO3HxJAdbYwqL6Ike21P8Dn9eSyvHFHI8XAAAAAElFTkSuQmCC);
+  --ico2:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAb1BMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+7Fc63VI2zkwywEcusUErojwnkzYihTEjhDEgeS0fdisdbygcaygXWCAPOhULKxAIHQsEDgUAAAD40y4nAAAAEnRSTlMAECAwQFBgcICQoLDAzNDg8Ph0MIpCAAABRUlEQVR42u3V4Y6CMAwA4M6BguyQqwgn590Q+v7PeCkkzowl2/xxicm+v7SlXQaFxCazLBMvJ5c1LZpqLyBaVtOTpowsIRRZmhwiyIa2jq/kz+N4NxVi86ehRdbruAqiJjYP+NCOtMghRLHmX/CZJtYI8NuZ/G2FMriBDm1jaAsnDtS40RLbg48k1iJzDFGBz4HD7ujQLzOAz5HDbuhCTICH4qgeXZY7mQUV6NBl/J8CFUcN6DLzIxl0jzQ6tMTAJ+eoGR0GflKDjyD2hVuT+Rj8hzCd3Q2QBK+cnKdwmc0EHspUsPMpgwCSFvqMRrfmVxCkoMX0OMlWU/gPiR1pNevf6/X7506rRgJEVDCi8s0UtlpCBPFBls+02tJqS6strba02tJq00PX9bf3XG0glfX6AmLlFT2cih28QORFpZQqDzHN/wHmVJ9qBuvssAAAAABJRU5ErkJggg==);
+  --ico3:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAe1BMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAklf8ijO8fgt8dec8bcL8ZZq8WXZ8UVI8TTIMSSn8RRXcQRHQNOF8JJT8HGy8EEh8CCRACCQ8CBwwBAwUAAACB3FUAAAAAFHRSTlMAECAwQFBbYHCAkKCwv8DM0ODw+JOwT74AAAGtSURBVHja7ZXdUoMwEEZBwBaKSGmkIFb5Ed33f0InMFMYkumBOuOV5/bL7iRLwnH+WeL5vu/eXRylMpDFuzua+KnMyKKNLdxEFmTBpt1nYnK4p75vmvZGB6jvqlxpynpbBzcVTV+pK3kjA+vmEI71ZzWnFk3mOszDVG92iFZvoFBLmrVbOOqFtTLIRbPjTyCaYfy2Q8QOsdfLWmWh1EnmEAe97KJsiAaHMDyCUtlodeSvalAoG83fNIj1qkrZ6HXk4T2aroH1IjhEMFxkZaHSScpvUTSvyqSbHgMPoXuxbGAaAZ/BnMK5n04AJGMHo37xEek5ST0/RdGL8ZTojyDddZJ5LcYPCR+Upq8/qurtvZWRzDOsRx1GzHq2XigGqbfFeu6zLDgFZD1WG0WsNrIeqw2sx2p7BOuh2k5gPVQbWI/VBtZjtYH1UG1gPVYbWI/VRtYjtX2R9chMnyCt3zcgtX2T9VBtELHawHqsNrIeqw2sx2oj67HawHqotiewHqsNrGeqrSqK8jKp7Ua0Sm0QodowmuMtBJaFEJkEsVw5hg8cmbhBGCdJEu29DdEP4F8EgOkLRw0AAAAASUVORK5CYII=);
+  --ico4:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAe1BMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADEAP+4AO+rAN+fAM+TAL+HAK96AJ9uAI9lAINiAH9cAHdZAHRJAF8wAD8kAC8YAB8MABAMAA8JAAwEAAUAAAAJ+CuyAAAAFHRSTlMAECAwQFBbYHCAkKCwv8DM0ODw+JOwT74AAAF2SURBVHja7dXbboJAEIDh2S5UQUpxXRGltgilnfd/wmYWde0exjTpRZPyXa35h4PGZGDmkkmSCC5xZF6hoYqF4FJYUuENlQsu+USJDpVyySUV+lZMil4/nk69HeOTf/3Q1prsu8sYlyxRIRlbfVWf0HiMpxSusmlop291SDbxpAScPdghb4xL+fcXaLSLXpVJ9hXW9KnTnhoJkxZgSCS19nXIpwKMJZ17HbBHPikwVnQ+6hC8kwSQko57HfIRTz2lxN6g0SHv8XT6xRsUdGx1yGc8jZSk/R91OqDGOwmMlI6jDmiRTxUYAslB+wbkUw5gf4RhG3wKmyRM0vBX3Y1I4qmCi9KOedczKYELeR7baquZhp7iqQArQ2M46LO6Q0MJJsGNFU7G7q1tX157nCjJJucOPiW55MjQU0kuucQzOjZpPM2rbV5t82qbV9u82v7LamubZn+0+8tLf3i1gSydZ2RcCkoLvFpnD1yKEWlWlGWZL+UP0he53FD2eX5QowAAAABJRU5ErkJggg==);
+  --ico5:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAclBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/lQDvjADfggDPeQC/cACvZgCfXQCPVAB/SgBvQQBfOABQLwBPLgA/JQAvGwAfEgAPCQAKBgAHBAAAAAA17ZfeAAAAEnRSTlMAECAwQFBgcICIkKCwwNDg8PhP6UVYAAACTUlEQVR42t2V21alQAxEBwHFIyDDVTjIzcn//+IwaVdnTpcm+up+Yq3qpEM3Rf36ccRJkkSaphZfSmKq/D6yNCQpiYTqEqkaEBUUUKW2JsQVIU+2hvXHum6yStewfh/b+h/DLKsUzROVboOx9rQrMamm+QaZW9PV/+M2qh4VLXqvv5M1uErTLjcD9HUIT6pofoRnOplroCVG0e65PuZnPmIcVNdybvBAJ5tIwkCkaxU3eKKTqRYEIkPjQyjoZKiB7roR87a8NCizmPgGcM79RiQcV2ixqg2alQKO4dMGOZ2Mt9MfFICXyUti/x3NUI/+m/FD4FtIeeVNPfgPO4x0Ujovsvgi77996L/grnYxgzuE3R/z9Ln/jkYGcEfApDfztZr/rv4t5Q3cRUqHSfPf0Uj9+yWKnWhmdVf9x0fVHyRWYjJi9lPudP8tZyd+kL+BGOrkmF91/71NGzkqPkHoYPmPwXp5C7lvZCOhjDFZS2LwDvAf+ftRyUazgZ2N4k30n52Nf+AzgJ+0no1D4M3Af5uZjU3gzcB/VzsbF/EmDkCdnY2DOAv/UpuVjXJbM9TLIiMbO/GmQ/y3fC0bJ+9NRvx3NHY2isjeHPt+8P47OjUboYMA9XY2TgRs3beysVuD7SczG0OGhTz71IIO2Yg0AzuLXmV4MxvRf6hhNmr+A03PRvQfaEY24iag6dmI/gFNz0asL0HTshH9l4NmZaND8g80JRvRf1VsaNgB8g80Kxsh/wxNiItgi8zQkDQnz3N2Z2tIlGZ5URSXh/gb2l/GMkYCYwB5AAAAAABJRU5ErkJggg==);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  font-size:14px;
+  line-height:1.5;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -8%, #ffffff 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(0deg, rgba(23,28,35,.028) 1px, transparent 1px) 0 0/100% 26px,
+    linear-gradient(90deg, rgba(23,28,35,.028) 1px, transparent 1px) 0 0/26px 100%;
+}
+.app{position:relative;z-index:1;max-width:1230px;margin:0 auto;padding:24px 24px 72px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  background:linear-gradient(150deg,#f7a24a,#e0700f);
+  box-shadow:0 6px 16px -6px rgba(224,112,15,.65), inset 0 1px 0 rgba(255,255,255,.4);
+  display:grid;place-items:center;color:#fff;font-size:19px;line-height:1;
+}
+.brand h1{margin:0;font-size:19px;letter-spacing:.2px;font-weight:700}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--ink3);letter-spacing:.3px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+
+.btn{
+  display:inline-flex;align-items:center;gap:6px;justify-content:center;
+  border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:600;font-family:inherit;
+  cursor:pointer;border:1px solid transparent;transition:transform .12s,box-shadow .18s,background .18s,border-color .18s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 2px 6px -1px rgba(224,112,15,.45)}
+.btn.primary:hover{box-shadow:0 5px 14px -4px rgba(224,112,15,.6)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink2)}
+.btn.ghost:hover{border-color:#cfd6e0;color:var(--ink);background:#fcfcfd}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+
+/* ---------- 布局 ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:18px;align-items:start}
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static !important}
+}
+.pipeline{min-width:0}
+.pipeline-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+.pipeline-head b{font-size:12.5px;letter-spacing:1.4px;color:var(--ink3);font-weight:700;text-transform:uppercase}
+.pipeline-head span{font-size:12px;color:#a8b0bb}
+
+/* ---------- 卡片 ---------- */
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -22px rgba(16,24,40,.35);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0}
+.head-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.head-title .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.link-btn{
+  background:none;border:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);
+  cursor:pointer;padding:4px 6px;border-radius:6px;
+}
+.link-btn:hover{background:var(--accent-soft)}
+
+/* ---------- 原料 ---------- */
+.raw-card{padding-bottom:8px}
+.raw-list{padding:8px 10px 4px}
+.raw-row{
+  display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:9px;cursor:pointer;
+  transition:background .15s;
+}
+.raw-row:hover{background:#f8f9fb}
+.raw-row .nm{font-size:13px;font-weight:600}
+.raw-row .qname{font-size:11.5px;color:var(--ink3);margin-left:2px}
+.raw-row .spacer{flex:1}
+.raw-row .val{font-variant-numeric:tabular-nums;font-weight:650;font-size:13.5px;letter-spacing:.2px}
+.del-x{
+  width:22px;height:22px;border-radius:6px;border:1px solid transparent;background:none;
+  color:#b9c1cc;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;font-family:inherit;
+  transition:.15s;
+}
+.del-x:hover{background:#fdecec;color:#d64545;border-color:#f7d4d4}
+.empty-line{padding:14px 12px 18px;color:var(--ink3);font-size:13px;text-align:center}
+
+/* ---------- 星级图标 ---------- */
+.q-ico{
+  display:inline-block;flex:none;width:17px;height:17px;
+  background-position:center;background-size:contain;background-repeat:no-repeat;
+  vertical-align:-3px;
+}
+.q-ico.s1{background-image:var(--ico1)}
+.q-ico.s2{background-image:var(--ico2)}
+.q-ico.s3{background-image:var(--ico3)}
+.q-ico.s4{background-image:var(--ico4)}
+.q-ico.s5{background-image:var(--ico5)}
+.q-ico.lg{width:21px;height:21px;vertical-align:-5px}
+
+/* ---------- 流程箭头 ---------- */
+.flow-arrow{display:flex;align-items:center;justify-content:center;height:26px;color:#c8d0da}
+.flow-arrow svg{width:12px;height:18px}
+
+/* ---------- 步骤卡 ---------- */
+.step-card{padding:13px 16px 14px;position:relative;overflow:hidden}
+.step-card::before{
+  content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,#f9b673,#e0700f);
+}
+.step-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.step-badge{
+  width:22px;height:22px;border-radius:7px;flex:none;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;
+  border:1px solid #f6ddc4;
+}
+.step-title{font-weight:700;font-size:13.5px;letter-spacing:.2px}
+.step-head .spacer{flex:1}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:8px;
+  font:inherit;font-size:12px;font-weight:600;padding:5px 9px;cursor:pointer;transition:.15s;
+}
+.icon-btn:hover{background:#f7f8fa;border-color:#d3d9e2;color:var(--ink)}
+.icon-btn.danger:hover{background:#fdecec;border-color:#f6d0d0;color:#c93b3b}
+
+.kv{display:flex;gap:10px;font-size:13px;padding:3px 0;align-items:baseline}
+.kv .k{width:60px;flex:none;color:var(--ink3);font-size:12.5px}
+.kv .v{color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.kv .v .sep{color:#cdd3db}
+.kv .v b{font-weight:650;font-variant-numeric:tabular-nums}
+.pair{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:6px;
+  background:#f5f6f8;border:1px solid var(--line2);font-size:11.5px;color:var(--ink2);font-weight:600;
+}
+.tag.up{background:#f0f9f2;border-color:#d6efdd;color:#237c43}
+.tag.down{background:#fdf2f2;border-color:#f8dcdc;color:#b93a3a}
+.tag.zero{background:#f5f6f8;border-color:var(--line2);color:#8d96a3}
+.chip-star{
+  display:inline-flex;align-items:center;gap:3px;padding:1px 7px 1px 5px;border-radius:20px;
+  background:#f7f8fa;border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink2);
+}
+.step-result{
+  margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);
+  display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;
+}
+.step-result .k{width:60px;flex:none;color:var(--ink3);font-size:12.5px;padding-top:2px}
+.mini-chips{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.mini{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 5px;border-radius:7px;
+  font-size:12px;font-variant-numeric:tabular-nums;font-weight:650;background:#f8f9fb;border:1px solid var(--line2);
+}
+.mini.s5{background:#fff7ea;border-color:#f6e0bd;color:#a35c00}
+
+/* 添加步骤按钮 */
+.add-step{
+  width:100%;margin-top:14px;padding:13px 16px;border-radius:12px;
+  border:1.5px dashed #d6dce5;background:rgba(255,255,255,.65);
+  color:var(--ink2);font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:.16s;
+}
+.add-step:hover{border-color:#f0b57c;color:var(--accent);background:#fffaf4}
+.add-step:active{transform:translateY(1px)}
+
+/* ---------- 右侧结果 ---------- */
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.result-card{padding:0 0 4px;overflow:hidden;transition:box-shadow .3s}
+.result-card.pulse{box-shadow:0 1px 2px rgba(16,24,40,.04),0 0 0 3px rgba(224,112,15,.13)}
+.result-head{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 10px}
+.result-head h2{margin:0;font-size:15px;font-weight:750;letter-spacing:.2px}
+.badge{
+  font-size:11.5px;font-weight:700;color:var(--ink3);background:#f4f6f8;border:1px solid var(--line2);
+  border-radius:20px;padding:2px 9px;
+}
+.inv-list{padding:2px 10px 6px}
+.inv-row{display:flex;align-items:center;gap:9px;padding:7px 7px;border-radius:9px}
+.inv-row.hero{background:linear-gradient(90deg,#fff8ec,rgba(255,255,255,0));border:1px solid #f7e5c9;margin:3px 0}
+.inv-mid{flex:1;min-width:0}
+.inv-top{display:flex;align-items:baseline;gap:5px;margin-bottom:4px}
+.inv-name{font-size:13px;font-weight:700}
+.inv-q{font-size:11px;color:var(--ink3)}
+.bar{height:4px;border-radius:3px;background:#eef1f5;overflow:hidden}
+.bar > span{display:block;height:100%;border-radius:3px;transition:width .45s cubic-bezier(.22,1,.36,1)}
+.inv-val{
+  font-variant-numeric:tabular-nums;font-weight:700;font-size:13.5px;letter-spacing:.1px;
+  text-align:right;flex:none;min-width:106px;
+}
+.inv-row.hero .inv-val{font-size:16px;color:#a35c00}
+.result-foot{
+  margin:8px 14px 12px;padding-top:11px;border-top:1px solid var(--line2);
+  display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink3);
+}
+.result-foot b{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.warn-strip{
+  margin:4px 12px 8px;padding:8px 10px;border-radius:9px;background:#fdf1ee;border:1px solid #f7d5c9;
+  color:#b23c11;font-size:12.5px;line-height:1.45;
+}
+
+/* ---------- 统计 ---------- */
+.stats{padding:6px 16px 14px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line2)}
+.stat:last-child{border-bottom:none}
+.stat span{font-size:12.5px;color:var(--ink3)}
+.stat b{font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.stat b.accent{color:var(--accent);font-size:16px}
+
+details.note{margin-top:2px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+details.note summary{
+  cursor:pointer;padding:11px 15px;font-size:12.5px;font-weight:650;color:var(--ink2);
+  list-style:none;display:flex;align-items:center;gap:7px;
+}
+details.note summary::-webkit-details-marker{display:none}
+details.note summary::before{content:"▸";color:var(--ink3);font-size:10px;transition:.2s}
+details.note[open] summary::before{transform:rotate(90deg)}
+details.note .body{padding:0 15px 13px;font-size:12.5px;color:var(--ink2);line-height:1.65}
+details.note code{
+  background:#f5f6f8;border:1px solid var(--line2);border-radius:5px;padding:1px 5px;
+  font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#3b4552;
+}
+
+/* ---------- 弹框 ---------- */
+dialog{
+  border:none;padding:0;border-radius:16px;background:#fff;color:var(--ink);
+  width:calc(100% - 32px);max-width:520px;
+  box-shadow:0 28px 70px -14px rgba(15,23,42,.45),0 0 0 1px rgba(15,23,42,.06);
+}
+dialog.wide{max-width:640px}
+dialog::backdrop{background:rgba(19,25,33,.4);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .17s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.dlg{display:flex;flex-direction:column;max-height:min(86vh,760px)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--line2)}
+.dlg-head h3{margin:0;font-size:15.5px;font-weight:750}
+.xbtn{
+  width:28px;height:28px;border-radius:8px;border:none;background:#f5f6f8;color:var(--ink3);
+  font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit;
+}
+.xbtn:hover{background:#eceff3;color:var(--ink)}
+.dlg-body{padding:16px 18px;overflow:auto;flex:1}
+.dlg-foot{padding:13px 18px;border-top:1px solid var(--line2);display:flex;justify-content:flex-end;gap:9px;background:#fcfcfd;border-radius:0 0 16px 16px}
+
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field > label{display:block;font-size:12.5px;font-weight:650;color:var(--ink2);margin-bottom:7px}
+.field .hint{font-weight:400;color:var(--ink3);margin-left:6px;font-size:11.5px}
+input[type=number],input[type=text]{
+  width:100%;font:inherit;font-size:13.5px;padding:9px 11px;border-radius:9px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  font-variant-numeric:tabular-nums;transition:border-color .15s,box-shadow .15s;
+}
+input[type=number]:focus,input[type=text]:focus{
+  outline:none;border-color:#f0b57c;box-shadow:0 0 0 3px rgba(224,112,15,.12);
+}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+select{
+  width:100%;font:inherit;font-size:13.5px;padding:9px 30px 9px 11px;border-radius:9px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+  appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%238d96a3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center;
+  transition:border-color .15s,box-shadow .15s;
+}
+select:focus{outline:none;border-color:#f0b57c;box-shadow:0 0 0 3px rgba(224,112,15,.12)}
+
+/* 星级选择 */
+.star-pick{display:flex;gap:8px;flex-wrap:wrap}
+.star-opt{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 11px;border-radius:10px;
+  border:1.5px solid var(--line);background:#fff;cursor:pointer;font:inherit;min-width:62px;
+  transition:.15s;color:var(--ink2);
+}
+.star-opt .nm{font-size:12px;font-weight:650}
+.star-opt .qq{font-size:10.5px;color:var(--ink3);line-height:1.2}
+.star-opt:hover{border-color:#cfd6e0;background:#fbfcfd}
+.star-opt.on{background:var(--accent-soft);border-color:#f3c48f;color:#a54f06}
+.star-opt.on .qq{color:#b3712c}
+.star-opt .q-ico{width:19px;height:19px}
+
+/* 配置行 */
+.cfg-row{display:flex;align-items:flex-end;gap:9px;margin-bottom:10px}
+.cfg-row > .lbl{width:62px;flex:none;font-size:12.5px;color:var(--ink2);font-weight:600;padding-bottom:10px}
+.cfg-row > select{flex:1;min-width:0}
+.nums{display:flex;gap:7px;flex:none}
+.num{width:104px;position:relative;display:flex;flex-direction:column;gap:3px}
+.num .cap{font-size:10.5px;color:var(--ink3);letter-spacing:.4px;padding-left:2px}
+.num input{padding-right:22px;text-align:right;font-weight:650}
+.num .pc{position:absolute;right:9px;bottom:9px;font-size:12px;color:var(--ink3);pointer-events:none}
+.cfg-note{font-size:11.5px;color:var(--ink3);margin:-2px 0 14px 71px;line-height:1.4}
+
+/* 预览 */
+.preview{
+  margin-top:4px;border:1px solid var(--line);border-radius:11px;background:#fafbfc;padding:11px 12px;
+}
+.preview .pt{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.6px;margin-bottom:8px;display:flex;justify-content:space-between}
+.preview .pt em{font-style:normal;font-weight:500;letter-spacing:0}
+.pv-row{display:flex;align-items:center;gap:8px;padding:2px 0}
+.pv-row .nm{font-size:12.5px;font-weight:600;width:56px;flex:none}
+.pv-row .pv-bar{flex:1;height:4px;border-radius:3px;background:#eef1f5;overflow:hidden}
+.pv-row .pv-bar span{display:block;height:100%;border-radius:3px}
+.pv-row .pv-val{font-variant-numeric:tabular-nums;font-weight:650;font-size:12.5px;min-width:88px;text-align:right}
+.err{color:#c93b3b;font-size:12.5px;margin-top:6px;display:none}
+.err.on{display:block}
+
+button:focus{outline:none}
+button:focus-visible{outline:2px solid #f0b57c;outline-offset:2px}
+dialog:focus{outline:none}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">◆</div>
+      <div>
+        <h1>品质产率计算器</h1>
+        <p>Factorio 2.0 · 品质循环回收的期望产出</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="pipeline">
+      <div class="pipeline-head">
+        <b>产线</b>
+        <span>从上到下依次结算，每一步都是无限循环后的稳态</span>
+      </div>
+      <div id="rawCard"></div>
+      <div id="stepsWrap"></div>
+    </section>
+
+    <aside class="side">
+      <div class="card result-card" id="resultCard">
+        <div class="result-head">
+          <h2>当前物品</h2>
+          <span class="badge" id="stepBadge">0 步</span>
+        </div>
+        <div id="warnHost"></div>
+        <div id="invList"></div>
+        <div class="result-foot" id="resultFoot"></div>
+      </div>
+
+      <div class="card stats" id="statsCard"></div>
+
+      <details class="note">
+        <summary>计算说明</summary>
+        <div class="body">
+          <p style="margin:0 0 8px"><b>单次品质判定</b>：首跳成功率为品质加成 <code>Q</code>，之后每成功一跳再按 10% 继续，直到五星。<br>
+          净升 s 级：<code>p(0)=1−Q</code>，<code>p(s)=0.9·Q·0.1^(s−1)</code>，<code>p(4)=0.001·Q</code>。</p>
+          <p style="margin:0 0 8px"><b>一步内的一次循环</b>：先过工厂（乘 <code>1+产能</code>、做一次判定），再过回收机（乘 <code>1+产能</code>、再做一次判定）。合计物料系数 <code>m</code>，留在同星的概率 <code>d</code>。</p>
+          <p style="margin:0 0 8px"><b>无限循环</b>：<code>x = v / (1 − m·d)</code>，即同一批料被反复处理的总量；产出 <code>j 星 = x·m·d(j)</code>。所以低星先结算，再把产物交给高一星，逐级向上。</p>
+          <p style="margin:0"><b>产率</b> = 原料总量 ÷ 五星产出，即多少块原料换一块五星。</p>
+        </div>
+      </details>
+    </aside>
+  </main>
+</div>
+
+<!-- 添加/编辑原料 -->
+<dialog id="rawDlg">
+  <form class="dlg" method="dialog">
+    <div class="dlg-head">
+      <h3 id="rawTitle">添加原料</h3>
+      <button class="xbtn" value="cancel" type="submit" aria-label="关闭">×</button>
+    </div>
+    <div class="dlg-body">
+      <div class="field">
+        <label>星级<span class="hint">投入时的基础星级</span></label>
+        <div class="star-pick" id="rawStars"></div>
+      </div>
+      <div class="field">
+        <label>数量</label>
+        <input id="rawQty" type="number" step="any" min="0" value="10000" autocomplete="off">
+      </div>
+      <div class="cfg-row">
+        <span class="lbl">模块</span>
+        <select id="rawModSel"></select>
+        <div class="nums"><div class="num"><span class="cap">品质</span><input id="rawModQ" type="number" step="any" value="0"><span class="pc">%</span></div></div>
+      </div>
+      <div class="preview">
+        <div class="pt"><span>入库分布</span><em id="rawPvHint"></em></div>
+        <div id="rawPvBody"></div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" value="cancel" type="submit">取消</button>
+      <button class="btn primary" id="rawOk" type="button">添加</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 添加/编辑生产步骤 -->
+<dialog id="stepDlg" class="wide">
+  <form class="dlg" method="dialog">
+    <div class="dlg-head">
+      <h3 id="stepTitle">添加生产步骤</h3>
+      <button class="xbtn" value="cancel" type="submit" aria-label="关闭">×</button>
+    </div>
+    <div class="dlg-body">
+
+      <div class="field">
+        <label>原料星级<span class="hint">勾选参与循环的星级，可多选</span></label>
+        <div class="star-pick" id="starToggles"></div>
+      </div>
+
+      <div class="cfg-row">
+        <span class="lbl">工厂</span>
+        <select id="facSel"></select>
+        <div class="nums"><div class="num"><span class="cap">产能</span><input id="facProd" type="number" step="any" value="0"><span class="pc">%</span></div></div>
+      </div>
+
+      <div class="cfg-row">
+        <span class="lbl">工厂模块</span>
+        <select id="modSel"></select>
+        <div class="nums"><div class="num"><span class="cap">品质</span><input id="modQ" type="number" step="any" value="0"><span class="pc">%</span></div></div>
+      </div>
+
+      <div class="cfg-row">
+        <span class="lbl">回收机</span>
+        <select id="recSel"></select>
+        <div class="nums">
+          <div class="num"><span class="cap">产能</span><input id="recProd" type="number" step="any" value="-75"><span class="pc">%</span></div>
+          <div class="num"><span class="cap">品质</span><input id="recQ" type="number" step="any" value="10"><span class="pc">%</span></div>
+        </div>
+      </div>
+      <div class="cfg-note">回收机只能装品质模块，产能固定 −75%（只返还 25% 原料）。</div>
+
+      <div class="preview">
+        <div class="pt"><span>本步预计产出</span><em id="pvHint"></em></div>
+        <div id="pvBody"></div>
+      </div>
+      <div class="err" id="stepErr">请至少勾选一个原料星级。</div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" value="cancel" type="submit">取消</button>
+      <button class="btn primary" id="stepOk" type="button">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* =========================================================
+   常量
+   ========================================================= */
+const STARS = [
+  {s:1, name:'一星', q:'普通'},
+  {s:2, name:'二星', q:'罕见'},
+  {s:3, name:'三星', q:'稀有'},
+  {s:4, name:'四星', q:'史诗'},
+  {s:5, name:'五星', q:'传奇'},
+];
+
+const FACTORIES = [
+  {key:'none',      name:'无（直接通过）', prod:0},
+  {key:'assembler', name:'组装机',        prod:0},
+  {key:'foundry',   name:'铸造厂',        prod:50},
+  {key:'emplant',   name:'电磁工厂',      prod:50},
+  {key:'cryo',      name:'低温工厂',      prod:0},
+  {key:'recycler',  name:'回收机',        prod:-75},
+];
+
+const MODULES = [
+  {key:'none',   name:'无模块',              q:0},
+  {key:'qm3n4',  name:'4个普通品质模块三',    q:10},
+  {key:'qm2l4',  name:'4个传奇品质模块二',    q:20},
+  {key:'qm3l4',  name:'4个传奇品质模块三',    q:25},
+  {key:'qm3l5',  name:'5个传奇品质模块三',    q:31.25},
+];
+
+/* =========================================================
+   计算内核  ==CORE==
+   ========================================================= */
+
+/* 单次品质判定：从当前星级出发，净升 s 级的概率 */
+function upgradeDist(maxS, Q){
+  Q = Math.min(1, Math.max(0, Q || 0));
+  const n = Math.max(0, maxS | 0);
+  if (n === 0) return [1];                 // 已满星，不再变化
+  const u = new Array(n + 1).fill(0);
+  u[0] = 1 - Q;
+  for (let s = 1; s <= n; s++){
+    // 中间跳：成功后再失败一次(0.9)；最后一跳：直接登顶，不需要再失败
+    u[s] = (s === n ? Q : 0.9 * Q) * Math.pow(0.1, s - 1);
+  }
+  return u;
+}
+
+/* 一趟（工厂 + 回收机两次判定）后落在各星级的概率，start 为起始星级 */
+function passDist(start, Qf, Qr){
+  const out = [0,0,0,0,0,0];
+  const d1 = upgradeDist(5 - start, Qf);
+  for (let a = 0; a < d1.length; a++){
+    if (!d1[a]) continue;
+    const l1 = Math.min(5, start + a);
+    const d2 = upgradeDist(5 - l1, Qr);
+    for (let b = 0; b < d2.length; b++){
+      if (!d2[b]) continue;
+      out[Math.min(5, l1 + b)] += d1[a] * d2[b];
+    }
+  }
+  return out;
+}
+
+/* 应用一个生产步骤：对选中的星级做无限循环，逐级向上结算 */
+function applyStep(inv, st){
+  const pool = inv.slice();
+  const out = [0,0,0,0,0,0];
+  let bad = false;
+  const m = (1 + st.pF / 100) * (1 + st.pR / 100);   // 一趟的总物料系数
+
+  for (let k = 1; k <= 5; k++){
+    const amt = pool[k];
+    pool[k] = 0;
+    if (!(amt > 0)) continue;
+
+    // 五星是终点；未勾选的星级不参与循环，原样输出
+    if (k === 5 || st.stars.indexOf(k) < 0){ out[k] += amt; continue; }
+
+    const d = passDist(k, st.qF / 100, st.qR / 100);
+    const back = m * d[k];                 // 一趟之后仍是同一星、会回流的部分
+    if (!(back < 1 - 1e-12)) {             // 物料增殖，无穷大
+      bad = true; out[k] = Infinity; continue;
+    }
+    const x = amt / (1 - back);            // 参与循环的总处理量
+    for (let j = k + 1; j <= 5; j++){
+      // 产物回到待处理池：高一星如果也被勾选，会接着循环
+      if (d[j]) pool[j] += x * m * d[j];
+    }
+  }
+  return {inv: out, bad: bad};
+}
+
+/* 整条产线 */
+function computeChain(raw, steps){
+  const invs = [raw.slice()];
+  let bad = false;
+  for (let i = 0; i < steps.length; i++){
+    const r = applyStep(invs[invs.length - 1], steps[i]);
+    invs.push(r.inv);
+    if (r.bad){ bad = true; break; }
+  }
+  while (invs.length < steps.length + 1) invs.push(invs[invs.length - 1]);
+  return {invs: invs, final: invs[invs.length - 1], bad: bad};
+}
+/* ==CORE-END== */
+
+/* =========================================================
+   状态
+   ========================================================= */
+let state = { batches: [], steps: [] };
+let seq = 1;
+let chain = null;
+
+/* 原料按批次记录（星级 + 数量 + 品质加成），入库分布只在这里展开，
+   「原料」面板只显示用户实际投的料，星级拆分体现在「当前物品」里 */
+function rawInv(){
+  const inv = [0,0,0,0,0,0];
+  for (const b of state.batches){
+    const d = upgradeDist(5 - b.star, (b.q || 0) / 100);
+    for (let s = 0; s < d.length; s++) inv[Math.min(5, b.star + s)] += b.qty * d[s];
+  }
+  return inv;
+}
+
+/* =========================================================
+   工具
+   ========================================================= */
+const $ = (sel) => document.querySelector(sel);
+const num = (v) => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+
+/* 6 位有效数字，自适应小数位，不使用科学计数法 */
+function fmt(v, sig){
+  if (v === Infinity) return '∞';
+  if (!isFinite(v)) return '—';
+  const a = Math.abs(v);
+  if (a < 1e-15) return '0';
+  sig = sig || 6;
+  let dec = sig - 1 - Math.floor(Math.log10(a));
+  dec = Math.max(0, Math.min(dec, 24));
+  let s = v.toFixed(dec);
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  const neg = s.charAt(0) === '-';
+  if (neg) s = s.slice(1);
+  const parts = s.split('.');
+  let out = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  if (parts[1]) out += '.' + parts[1];
+  return (neg ? '-' : '') + out;
+}
+function fmtInt(v){
+  if (!isFinite(v)) return '∞';
+  return Math.round(v).toLocaleString('zh-CN');
+}
+function fmtPct(v){
+  const r = Math.round(v * 1000) / 1000;
+  return (r < 0 ? '' : '+') + r + '%';
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* =========================================================
+   渲染：原料
+   ========================================================= */
+function renderRaw(){
+  const host = $('#rawCard');
+  const total = state.batches.reduce((a,b)=>a+b.qty, 0);
+  const rows = state.batches.map(b => {
+    const st = STARS[b.star - 1];
+    const tag = b.q > 0
+      ? `<span class="tag up" style="margin-left:6px">品质 ${fmtPct(b.q)}</span>`
+      : '';
+    return `
+      <div class="raw-row" data-batch="${b.id}">
+        <i class="q-ico s${b.star}"></i>
+        <span class="nm">${st.name}</span><span class="qname">${st.q}</span>${tag}
+        <span class="spacer"></span>
+        <span class="val">${fmt(b.qty)}</span>
+        <button class="del-x" data-del="${b.id}" title="移除">×</button>
+      </div>`;
+  });
+  host.innerHTML = `
+    <div class="card raw-card">
+      <div class="card-head">
+        <div class="head-title"><span class="dot"></span>原料</div>
+        <button class="link-btn" id="btnAddRaw2">＋ 添加</button>
+      </div>
+      ${rows.length
+        ? `<div class="raw-list">${rows.join('')}</div>`
+        : `<div class="empty-line" data-add-raw style="cursor:pointer">＋ 还没有原料，点击添加一批</div>`}
+      ${rows.length ? `<div class="result-foot" style="margin:2px 14px 10px;border-top:1px solid var(--line2)">
+          <span>原料合计</span><b>${fmt(total)}</b></div>` : ''}
+    </div>`;
+}
+
+/* =========================================================
+   渲染：步骤
+   ========================================================= */
+function stepSummary(st){
+  const fac = FACTORIES.find(f => f.key === st.fac) || {name:'自定义'};
+  const mod = MODULES.find(m => m.key === st.mod) || {name:'自定义'};
+  const rec = MODULES.find(m => m.key === st.rec) || {name:'自定义'};
+  return {fac, mod, rec};
+}
+
+function pctTag(v){
+  const cls = v > 0 ? 'up' : (v < 0 ? 'down' : 'zero');
+  return `<span class="tag ${cls}">${fmtPct(v)}</span>`;
+}
+
+function miniChips(inv){
+  const out = [];
+  for (const st of STARS){
+    const v = inv[st.s];
+    if (v > 1e-9 || v === Infinity)
+      out.push(`<span class="mini ${st.s===5?'s5':''}"><i class="q-ico s${st.s}"></i>${fmt(v)}</span>`);
+  }
+  return out.length ? out.join('') : '<span style="color:var(--ink3);font-size:12.5px">全部消耗</span>';
+}
+
+function arrow(){
+  return `<div class="flow-arrow"><svg viewBox="0 0 12 18" fill="none"><path d="M6 1v14M2 11.5L6 16l4-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+}
+
+function renderSteps(){
+  const wrap = $('#stepsWrap');
+  const addBtn = `<button class="add-step" data-add-step>＋ 添加生产步骤</button>`;
+  if (!state.steps.length){
+    wrap.innerHTML = `
+      <div class="card" style="padding:26px 20px;text-align:center">
+        <div style="font-size:13px;color:var(--ink3);margin-bottom:14px">还没有生产步骤。添加一步「工厂 → 回收机」，让物料循环起来。</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn ghost sm" data-demo="plate">载入示例①　铁板回收</button>
+          <button class="btn ghost sm" data-demo="wire">载入示例②　铜线回收</button>
+        </div>
+      </div>` + addBtn;
+    return;
+  }
+  const html = state.steps.map((st, i) => {
+    const {fac, mod, rec} = stepSummary(st);
+    const stars = st.stars.slice().sort((a,b)=>a-b).map(s =>
+      `<span class="chip-star"><i class="q-ico s${s}"></i>${STARS[s-1].name}</span>`).join('');
+    return `${arrow()}
+      <div class="card step-card">
+        <div class="step-head">
+          <span class="step-badge">${i+1}</span>
+          <span class="step-title">生产步骤 ${i+1}</span>
+          <span class="spacer"></span>
+          <button class="icon-btn" data-act="edit" data-id="${st.id}">编辑</button>
+          <button class="icon-btn danger" data-act="del" data-id="${st.id}">删除</button>
+        </div>
+        <div class="kv"><span class="k">原料星级</span><div class="v">${stars}</div></div>
+        <div class="kv"><span class="k">工厂</span><div class="v"><span>${esc(fac.name)}</span><span class="sep">·</span><span class="pair">产能 ${pctTag(st.pF)}</span></div></div>
+        <div class="kv"><span class="k">工厂模块</span><div class="v"><span>${esc(mod.name)}</span><span class="sep">·</span><span class="pair">品质 ${pctTag(st.qF)}</span></div></div>
+        <div class="kv"><span class="k">回收机</span><div class="v"><span>${esc(rec.name)}</span><span class="sep">·</span><span class="pair">产能 ${pctTag(st.pR)}</span><span class="pair">品质 ${pctTag(st.qR)}</span></div></div>
+        <div class="step-result">
+          <span class="k">产出</span>
+          <div class="mini-chips">${miniChips(chain.invs[i+1])}</div>
+        </div>
+      </div>`;
+  }).join('');
+  wrap.innerHTML = html + addBtn;
+}
+
+/* =========================================================
+   渲染：结果
+   ========================================================= */
+function renderResult(){
+  const fin = chain.final;
+  $('#stepBadge').textContent = state.steps.length + ' 步';
+
+  const warn = $('#warnHost');
+  warn.innerHTML = chain.bad
+    ? `<div class="warn-strip"><b>物料增殖</b>：产能加成让物料在循环中越滚越多，期望产出为无穷大，请检查产能数值。</div>`
+    : '';
+
+  const rows = [];
+  let maxV = 0;
+  for (const st of STARS){
+    const v = fin[st.s];
+    if (v > 1e-9 || v === Infinity) maxV = Math.max(maxV, isFinite(v) ? v : 1);
+  }
+  for (const st of STARS){
+    const v = fin[st.s];
+    if (!(v > 1e-9) && v !== Infinity) continue;
+    const w = maxV > 0 ? Math.max(2, (isFinite(v) ? v : maxV) / maxV * 100) : 0;
+    rows.push(`
+      <div class="inv-row ${st.s===5?'hero':''}">
+        <i class="q-ico s${st.s} ${st.s===5?'lg':''}"></i>
+        <div class="inv-mid">
+          <div class="inv-top"><span class="inv-name">${st.name}</span><span class="inv-q">${st.q}</span></div>
+          <div class="bar"><span style="width:${w}%;background:var(--q${st.s})"></span></div>
+        </div>
+        <div class="inv-val" title="${isFinite(v)?v:'∞'}">${fmt(v)}</div>
+      </div>`);
+  }
+
+  const list = $('#invList');
+  if (!rows.length){
+    list.innerHTML = `<div class="empty-line" style="padding:22px 12px">
+      ${state.batches.length ? '所有物料都在循环中被销毁了' : '产线为空'}</div>`;
+  } else {
+    list.innerHTML = rows.join('');
+  }
+
+  const rawTotal = state.batches.reduce((a,b)=>a+b.qty, 0);
+  const five = fin[5];
+  let foot = '';
+  if (isFinite(five) && five > 0 && rawTotal > 0){
+    foot = `<span>产率（原料 : 五星）</span><b>${fmtInt(rawTotal / five)} : 1</b>`;
+  } else if (rows.length){
+    foot = `<span>合计</span><b>${fmt(fin.reduce((a,b)=>a+(isFinite(b)?b:0),0))}</b>`;
+  } else {
+    foot = `<span>合计</span><b>—</b>`;
+  }
+  $('#resultFoot').innerHTML = foot;
+
+  $('#resultCard').classList.remove('pulse');
+  void $('#resultCard').offsetWidth;
+  $('#resultCard').classList.add('pulse');
+  setTimeout(()=>$('#resultCard').classList.remove('pulse'), 420);
+
+  renderStats(rawTotal, five);
+}
+
+function renderStats(rawTotal, five){
+  const rows = [];
+  const has = rawTotal > 0;
+  rows.push(`<div class="stat"><span>原料总量</span><b>${has ? fmt(rawTotal) : '—'}</b></div>`);
+  rows.push(`<div class="stat"><span>五星产出</span><b class="accent">${has ? fmt(five) : '—'}</b></div>`);
+  if (isFinite(five) && five > 0 && rawTotal > 0){
+    rows.push(`<div class="stat"><span>每块五星耗料</span><b>${fmtInt(rawTotal / five)} 块原料</b></div>`);
+  }
+  const kept = chain.final.reduce((a,b)=>a+(isFinite(b)?b:0),0);
+  if (rawTotal > 0 && isFinite(kept)){
+    rows.push(`<div class="stat"><span>物料留存</span><b>${(kept/rawTotal*100).toFixed(2)}%</b></div>`);
+  }
+  $('#statsCard').innerHTML = rows.join('');
+}
+
+/* =========================================================
+   主流程
+   ========================================================= */
+function recompute(){
+  chain = computeChain(rawInv(), state.steps);
+  renderRaw();
+  renderSteps();
+  renderResult();
+}
+
+/* =========================================================
+   原料弹框
+   ========================================================= */
+let rawPick = 1, rawEditId = null;
+
+function starPickHTML(selected, multi){
+  return STARS.map(st => `
+    <button type="button" class="star-opt ${selected.indexOf(st.s)>=0?'on':''}" data-s="${st.s}">
+      <i class="q-ico s${st.s}"></i>
+      <span class="nm">${st.name}</span>
+      <span class="qq">${st.q}</span>
+    </button>`).join('');
+}
+
+function openRawDlg(batchId){
+  const b = batchId ? state.batches.find(x => x.id === batchId) : null;
+  rawEditId = b ? b.id : null;
+  rawPick = b ? b.star : 1;
+  $('#rawTitle').textContent = b ? '编辑原料' : '添加原料';
+  $('#rawOk').textContent = b ? '保存' : '添加';
+  $('#rawQty').value = b ? Math.round(b.qty * 1e6) / 1e6 : 10000;
+  $('#rawModQ').value = b ? b.q : 0;
+  syncRawMod(b ? b.q : 0);
+  $('#rawStars').innerHTML = starPickHTML([rawPick], false);
+  updateRawPreview();
+  $('#rawDlg').showModal();
+  $('#rawQty').select();
+}
+
+function rawQuality(){
+  return Math.min(100, Math.max(0, num($('#rawModQ').value)));
+}
+
+function syncRawMod(q){
+  const hit = MODULES.find(o => Math.abs(o.q - q) < 1e-9);
+  $('#rawModSel').value = hit ? hit.key : '__custom';
+}
+
+/* 原料本身也走一次品质判定：一星 ×10000 +10% → 9000 / 900 / 90 / 9 / 1 */
+function rawDist(qty){
+  const d = upgradeDist(5 - rawPick, rawQuality() / 100);
+  const dist = [0,0,0,0,0,0];
+  for (let s = 0; s < d.length; s++) dist[Math.min(5, rawPick + s)] += qty * d[s];
+  return dist;
+}
+
+function updateRawPreview(){
+  const qty = Math.max(0, num($('#rawQty').value));
+  const dist = rawDist(qty);
+  const chips = [];
+  for (let s = 1; s <= 5; s++){
+    if (!(dist[s] > 0)) continue;
+    chips.push(`<span class="mini ${s===5?'s5':''}"><i class="q-ico s${s}"></i>${fmt(dist[s])}</span>`);
+  }
+  $('#rawPvBody').innerHTML = `<div class="mini-chips">${chips.join('') || '<span style="color:var(--ink3);font-size:12.5px">0</span>'}</div>`;
+  $('#rawPvHint').textContent = '品质 ' + fmtPct(rawQuality());
+}
+
+$('#rawStars').addEventListener('click', (e) => {
+  const b = e.target.closest('.star-opt');
+  if (!b) return;
+  rawPick = +b.dataset.s;
+  $('#rawStars').innerHTML = starPickHTML([rawPick], false);
+  updateRawPreview();
+});
+
+$('#rawModSel').addEventListener('change', () => {
+  const m = MODULES.find(x => x.key === $('#rawModSel').value);
+  if (m) $('#rawModQ').value = m.q;
+  updateRawPreview();
+});
+
+$('#rawModQ').addEventListener('input', () => {
+  syncRawMod(rawQuality());
+  updateRawPreview();
+});
+
+$('#rawQty').addEventListener('input', updateRawPreview);
+
+$('#rawOk').addEventListener('click', () => {
+  const item = {star: rawPick, qty: Math.max(0, num($('#rawQty').value)), q: rawQuality()};
+  if (rawEditId){
+    const b = state.batches.find(x => x.id === rawEditId);
+    if (b){ b.star = item.star; b.qty = item.qty; b.q = item.q; }
+  } else {
+    state.batches.push(Object.assign({id: seq++}, item));
+  }
+  $('#rawDlg').close();
+  recompute();
+});
+
+/* =========================================================
+   步骤弹框
+   ========================================================= */
+let editingId = null;
+let draft = null;
+
+function fillSelect(sel, list){
+  sel.innerHTML = list.map(o => `<option value="${o.key}">${esc(o.name)}</option>`).join('')
+    + `<option value="__custom">自定义</option>`;
+}
+
+function initSelects(){
+  fillSelect($('#facSel'), FACTORIES);
+  fillSelect($('#modSel'), MODULES);
+  fillSelect($('#recSel'), MODULES);
+  fillSelect($('#rawModSel'), MODULES);
+}
+
+function defaultDraft(){
+  return {id:null, stars:[1,2,3,4], fac:'none', pF:0, mod:'none', qF:0, rec:'qm3n4', pR:-75, qR:10};
+}
+
+function openStepDlg(id){
+  editingId = id || null;
+  let st;
+  if (id){
+    st = state.steps.find(s => s.id === id);
+    draft = {id: id, stars: st.stars.slice(), fac: st.fac, pF: st.pF, mod: st.mod, qF: st.qF, rec: st.rec, pR: st.pR, qR: st.qR};
+  } else {
+    draft = defaultDraft();
+  }
+  $('#stepTitle').textContent = id ? '编辑生产步骤' : '添加生产步骤';
+  $('#starToggles').innerHTML = starPickHTML(draft.stars, true);
+  $('#facSel').value = draft.fac;
+  $('#facProd').value = draft.pF;
+  $('#modSel').value = draft.mod;
+  $('#modQ').value = draft.qF;
+  $('#recSel').value = draft.rec;
+  $('#recProd').value = draft.pR;
+  $('#recQ').value = draft.qR;
+  $('#stepErr').classList.remove('on');
+  updatePreview();
+  $('#stepDlg').showModal();
+}
+
+$('#starToggles').addEventListener('click', (e) => {
+  const b = e.target.closest('.star-opt');
+  if (!b) return;
+  const s = +b.dataset.s;
+  const i = draft.stars.indexOf(s);
+  if (i >= 0) draft.stars.splice(i, 1); else draft.stars.push(s);
+  $('#starToggles').innerHTML = starPickHTML(draft.stars, true);
+  updatePreview();
+});
+
+/* 下拉框 → 自动填数 */
+$('#facSel').addEventListener('change', () => {
+  const f = FACTORIES.find(x => x.key === $('#facSel').value);
+  if (f){ $('#facProd').value = f.prod; }
+  updatePreview();
+});
+$('#modSel').addEventListener('change', () => {
+  const m = MODULES.find(x => x.key === $('#modSel').value);
+  if (m){ $('#modQ').value = m.q; }
+  updatePreview();
+});
+$('#recSel').addEventListener('change', () => {
+  const m = MODULES.find(x => x.key === $('#recSel').value);
+  if (m){ $('#recProd').value = -75; $('#recQ').value = m.q; }
+  updatePreview();
+});
+
+/* 输入框 → 反查下拉框 */
+function syncSelect(selId, list, value){
+  const sel = $(selId);
+  const hit = list.find(o => Math.abs(o.q - value) < 1e-9 || Math.abs(o.prod - value) < 1e-9);
+  sel.value = hit ? hit.key : '__custom';
+}
+
+['#facProd','#modQ','#recProd','#recQ'].forEach(id => {
+  $(id).addEventListener('input', () => {
+    if (id === '#facProd') syncSelect('#facSel', FACTORIES, num($('#facProd').value));
+    if (id === '#modQ')    syncSelect('#modSel', MODULES, num($('#modQ').value));
+    if (id === '#recQ')    syncSelect('#recSel', MODULES, num($('#recQ').value));
+    if (id === '#recProd'){
+      const m = MODULES.find(o => Math.abs(o.q - num($('#recQ').value)) < 1e-9);
+      $('#recSel').value = (m && Math.abs(num($('#recProd').value) + 75) < 1e-9) ? m.key : '__custom';
+    }
+    updatePreview();
+  });
+});
+
+function readDraft(){
+  return {
+    id: draft.id,
+    stars: draft.stars.slice().sort((a,b)=>a-b),
+    fac: $('#facSel').value,
+    pF: num($('#facProd').value),
+    mod: $('#modSel').value,
+    qF: num($('#modQ').value),
+    rec: $('#recSel').value,
+    pR: num($('#recProd').value),
+    qR: num($('#recQ').value),
+  };
+}
+
+function updatePreview(){
+  const cur = readDraft();
+  const idx = editingId ? state.steps.findIndex(s => s.id === editingId) : state.steps.length;
+  const base = computeChain(rawInv(), state.steps).invs[Math.max(0, idx)];
+  const valid = cur.stars.length > 0;
+  $('#stepErr').classList.toggle('on', !valid);
+  const host = $('#pvBody');
+
+  if (!valid){ host.innerHTML = '<div style="font-size:12.5px;color:var(--ink3)">勾选星级后显示预览</div>'; $('#pvHint').textContent=''; return; }
+
+  const r = applyStep(base, cur);
+  if (r.bad){
+    $('#pvHint').textContent = '';
+    host.innerHTML = '<div style="font-size:12.5px;color:var(--warn)">物料增殖：产能加成过高，循环无法收敛</div>';
+    return;
+  }
+  const rows = [];
+  let maxV = 0;
+  for (const st of STARS) maxV = Math.max(maxV, r.inv[st.s]);
+  for (const st of STARS){
+    const v = r.inv[st.s];
+    if (!(v > 1e-9)) continue;
+    rows.push(`<div class="pv-row">
+        <i class="q-ico s${st.s}"></i>
+        <span class="nm">${st.name}</span>
+        <span class="pv-bar"><span style="width:${(v/maxV*100).toFixed(1)}%;background:var(--q${st.s})"></span></span>
+        <span class="pv-val">${fmt(v)}</span>
+      </div>`);
+  }
+  host.innerHTML = rows.length ? rows.join('') : '<div style="font-size:12.5px;color:var(--ink3)">全部物料被销毁</div>';
+  const inp = base.reduce((a,b)=>a+b,0);
+  $('#pvHint').textContent = inp > 0 ? `输入 ${fmt(inp)}` : '此步骤没有输入';
+}
+
+$('#stepOk').addEventListener('click', () => {
+  const cur = readDraft();
+  if (!cur.stars.length){ $('#stepErr').classList.add('on'); return; }
+  if (editingId){
+    const i = state.steps.findIndex(s => s.id === editingId);
+    state.steps[i] = Object.assign({}, cur, {id: editingId});
+  } else {
+    state.steps.push(Object.assign({}, cur, {id: seq++}));
+  }
+  $('#stepDlg').close();
+  recompute();
+});
+
+/* =========================================================
+   事件
+   ========================================================= */
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-add-step]')) { openStepDlg(null); return; }
+  if (e.target.closest('[data-add-raw]')) { openRawDlg(null); return; }
+  if (e.target.closest('#btnAddRaw2')) { openRawDlg(null); return; }
+  const del = e.target.closest('[data-del]');
+  if (del){ state.batches = state.batches.filter(b => b.id !== +del.dataset.del); recompute(); return; }
+  const row = e.target.closest('.raw-row');
+  if (row){ openRawDlg(+row.dataset.batch); return; }
+  const act = e.target.closest('[data-act]');
+  if (act){
+    const id = +act.dataset.id;
+    if (act.dataset.act === 'edit') openStepDlg(id);
+    else { state.steps = state.steps.filter(s => s.id !== id); recompute(); }
+    return;
+  }
+  const demo = e.target.closest('[data-demo]');
+  if (demo){ loadDemo(demo.dataset.demo); }
+});
+
+/* =========================================================
+   示例
+   ========================================================= */
+function loadDemo(which){
+  state.batches = [{id: seq++, star: 1, qty: 10000, q: 0}];
+  state.steps = [];
+  if (which === 'plate'){
+    state.steps.push({id:seq++, stars:[1,2,3,4], fac:'none', pF:0, mod:'none', qF:0, rec:'qm3n4', pR:-75, qR:10});
+  } else {
+    state.steps.push({id:seq++, stars:[1,2,3,4], fac:'emplant', pF:50, mod:'__custom', qF:12.5, rec:'qm3n4', pR:-75, qR:10});
+  }
+  recompute();
+}
+
+/* =========================================================
+   启动
+   ========================================================= */
+initSelects();
+recompute();
+</script>
+</body>
+</html>
